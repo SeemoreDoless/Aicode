@@ -177,13 +177,14 @@ fun AppScaffold(vm: AppViewModel = viewModel()) {
             },
         ) { pad ->
             BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
-                val wide = maxWidth >= 600.dp
+                val screenW = this.maxWidth
+                val wide = screenW >= 600.dp
 
                 if (wide) {
                     var chatWidth by remember { mutableStateOf(360.dp) }
                     val density = LocalDensity.current
                     val minChat = 300.dp
-                    val maxChat = (maxWidth * 0.6f).coerceAtLeast(minChat)
+                    val maxChat = (screenW * 0.6f).coerceAtLeast(minChat)
 
                     Row(Modifier.fillMaxSize()) {
                         EditorArea(
@@ -204,7 +205,7 @@ fun AppScaffold(vm: AppViewModel = viewModel()) {
                                 .width(6.dp)
                                 .fillMaxHeight()
                                 .background(Tokens.Border)
-                                .pointerInput(maxWidth) {
+                                .pointerInput(screenW) {
                                     detectHorizontalDragGestures { change, dragAmount ->
                                         change.consume()
                                         val deltaDp = with(density) { dragAmount.toDp() }
