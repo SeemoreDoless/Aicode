@@ -24,18 +24,17 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ReasoningBlock(reasoning: String, done: Boolean) {
     var expanded by remember { mutableStateOf(false) }
-    val amber = Color(0xFFC9A227)
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Color(0x14C9A227), RoundedCornerShape(10.dp))
+            .background(Color(0x14C9A227), RoundedCornerShape(Tokens.R1))
             .clickable { expanded = !expanded }
             .padding(10.dp)
             .animateContentSize()
     ) {
         Text(
             if (done) (if (expanded) "▾ Thought" else "▸ Thought") else "▸ Thinking…",
-            color = amber,
+            color = Tokens.Reasoning,
             style = MaterialTheme.typography.labelSmall,
         )
         if (expanded || !done) {
@@ -44,7 +43,7 @@ fun ReasoningBlock(reasoning: String, done: Boolean) {
                 reasoning,
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Tokens.TextMuted,
             )
         }
     }

@@ -43,6 +43,7 @@ fun CommandPalette(
         Surface(
             modifier = Modifier.fillMaxWidth().padding(24.dp),
             shape = MaterialTheme.shapes.large,
+            color = Tokens.Surface,
         ) {
             Column(Modifier.padding(12.dp)) {
                 OutlinedTextField(

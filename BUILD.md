@@ -1,29 +1,18 @@
-# AiCode — Build Guide (Phase 1 MVP)
+# AiCode — v0.2 Build Guide (Direct APIs + Fold 5 UI Upgrades)
 
-## Fastest Path: Build the APK via GitHub Actions (No Local SDK Needed)
+## What's Included
+- Direct OpenAI-compatible endpoint presets only: Z.ai, OpenAI, DeepSeek, Local Ollama (no key required), Custom
+- Fold 5 unfolded split pane (>=600 dp) with draggable divider
+- Slash prompt library (`/`) + `{{variable}}` fill dialog
+- Inline message Edit + fork & Regenerate on last assistant reply
+- Live token/context meter (`~x / y`, amber >50%, red >80%)
+- Live SSE status events (`data: {"type":"status","text":"..."}`)
+- Lightweight Markdown rendering + fullscreen WebView Preview for `html`/`svg` code blocks
+- Voice dictation mic button (`RecognizerIntent`)
 
-1. Unzip `AiCode-Phase1.zip` and push it to a new GitHub repo.
-2. Open the **Actions** tab on GitHub — the **Build Debug APK** workflow runs automatically.
-3. Download `AiCode-Phase1-debug-apk` from the workflow artifacts, unzip it, and install `app-debug.apk` on your Samsung phone.
-
-## Local Build (Linux / Android Studio)
-
-1. Unzip `AiCode-Phase1.zip`.
-2. Ensure JDK 17 and Android SDK 34 (`ANDROID_HOME`) are installed.
-3. Run:
-   ```bash
-   gradle assembleDebug
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
-   ```
-   (Or open the unzipped folder directly in Android Studio and click Run.)
-
-## Verification Checklist
-
-- [ ] App installs on Samsung
-- [ ] Add endpoint + model -> force-close -> reopen -> both persist
-- [ ] Open folder via SAF -> open file -> edit -> Save -> close -> reopen shows saved content
-- [ ] Send prompt with `reasoning_content` channel -> amber block appears while streaming, auto-collapses to "▸ Thought" when answer text begins, no `<think>` tags in answer, no 400 errors
-- [ ] Stop button cancels mid-stream and finalizes the partial message
-- [ ] Command palette icon in top bar opens, searching files and models works
-- [ ] Toast messages appear (Snackbar) for save confirmations and HTTP errors
-- [ ] Keyboard doesn't cover the composer (`imePadding` + `adjustResize`)
+## Build via GitHub Actions (Codespaces)
+Upload `AiCode-v2.zip` to Codespaces and run:
+```bash
+unzip -o AiCode-v2.zip && cp -r AiCode/. . && rm -rf AiCode AiCode-v2.zip && git add -A && git commit -m "v0.2: Direct API presets + Fold 5 UX upgrades" && git push
+```
+Download `AiCode-v2-debug-apk` from the GitHub **Actions** tab and install `app-debug.apk`.

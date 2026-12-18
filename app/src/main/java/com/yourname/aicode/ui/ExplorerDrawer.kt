@@ -49,12 +49,12 @@ fun ExplorerDrawer(
             )
             TextButton(onClick = onOpenFolder) { Text("Open") }
         }
-        HorizontalDivider()
+        HorizontalDivider(color = Tokens.Border)
         if (tree.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     "No folder opened",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Tokens.TextMuted,
                 )
             }
         } else {
@@ -86,7 +86,7 @@ private fun NodeRow(node: FileNode, depth: Int, onClick: (FileNode) -> Unit) {
                 },
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = Tokens.TextMuted,
             )
             Spacer(Modifier.width(8.dp))
             Text(node.name, style = MaterialTheme.typography.bodyMedium)

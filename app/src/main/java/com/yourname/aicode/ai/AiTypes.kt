@@ -16,6 +16,7 @@ sealed interface AiChunk {
     data class Text(val s: String) : AiChunk
     data class Reasoning(val s: String) : AiChunk
     object ReasoningDone : AiChunk
+    data class Status(val text: String) : AiChunk
     data class Done(val finishReason: String?) : AiChunk
     data class Error(val message: String) : AiChunk
 }
@@ -32,6 +33,7 @@ data class EndpointProfile(
     val paramProfile: ParamProfile = ParamProfile.STRICT,
     val authHeader: String = "Authorization",
     val authPrefix: String = "Bearer ",
+    val contextWindow: Int = 8192,
 )
 
 @Serializable

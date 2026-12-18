@@ -38,6 +38,10 @@ class HttpAiClient(
     private fun normalizeBase(baseUrl: String): String =
         baseUrl.trim().trimEnd('/').removeSuffix("/chat/completions")
 
+    private fun Request.Builder.auth(profile: EndpointProfile, apiKey: String) = apply {
+        if (apiKey.isNotBlank()) addHeader(profile.authHeader, profile.authPrefix + apiKey)
+    }
+
     override fun stream(profile: EndpointProfile, apiKey: String, req: AiRequest): Flow<AiChunk> = flow {
         val url = normalizeBase(profile.baseUrl) + "/chat/completions"
 
@@ -72,7 +76,7 @@ class HttpAiClient(
 
         val request = Request.Builder()
             .url(url)
-            .addHeader(profile.authHeader, profile.authPrefix + apiKey)
+            .auth(profile, apiKey)
             .addHeader("Accept", "text/event-stream")
             .post(body)
             .build()
@@ -97,6 +101,13 @@ class HttpAiClient(
                     if (data == "[DONE]") break
 
                     val obj = runCatching { json.parseToJsonElement(data).jsonObject }.getOrNull() ?: continue
+
+                    val type = obj["type"]?.jsonPrimitive?.contentOrNull
+                    if (type == "status") {
+                        obj["text"]?.jsonPrimitive?.contentOrNull?.let { emit(AiChunk.Status(it)) }
+                        continue
+                    }
+
                     val choice = obj["choices"]?.jsonArray?.firstOrNull()?.jsonObject ?: continue
                     val delta = choice["delta"]?.jsonObject
 
@@ -123,7 +134,7 @@ class HttpAiClient(
             val url = normalizeBase(profile.baseUrl) + "/models"
             val req = Request.Builder()
                 .url(url)
-                .addHeader(profile.authHeader, profile.authPrefix + apiKey)
+                .auth(profile, apiKey)
                 .get()
                 .build()
             runCatching {
